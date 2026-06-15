@@ -6,7 +6,9 @@
   <title>作品授权初步意向调查</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -51,7 +53,9 @@
       white-space: nowrap;
     }
 
-    input, select {
+    input,
+    select,
+    textarea {
       width: 100%;
       height: 68px;
       background: #151515;
@@ -61,6 +65,16 @@
       padding: 0 24px;
       font-size: 25px;
       outline: none;
+    }
+
+    textarea {
+      height: 120px;
+      padding: 20px 24px;
+      resize: vertical;
+    }
+
+    select {
+      cursor: pointer;
     }
 
     .btn-group {
@@ -112,16 +126,34 @@
       cursor: pointer;
     }
 
+    .submit-btn:hover {
+      background: #e8e8e8;
+    }
+
+    .note {
+      margin-top: 25px;
+      color: #aaa;
+      font-size: 16px;
+      text-align: center;
+    }
+
     @media (max-width: 900px) {
       .form-wrap {
+        margin: 20px auto;
         padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+        margin-bottom: 35px;
       }
 
       .form-grid {
         grid-template-columns: 1fr;
       }
 
-      .field, .field.full {
+      .field,
+      .field.full {
         grid-column: span 1;
         grid-template-columns: 1fr;
         gap: 14px;
@@ -131,7 +163,10 @@
         font-size: 22px;
       }
 
-      input, select, .btn-group button {
+      input,
+      select,
+      textarea,
+      .btn-group button {
         font-size: 20px;
       }
     }
@@ -139,13 +174,33 @@
 </head>
 
 <body>
-  <div class="form-wrap">
+  <form class="form-wrap" action="https://formspree.io/f/maqzveok" method="POST">
     <h1>作品授权初步意向调查</h1>
 
     <div class="form-grid">
       <div class="field">
+        <label>申请人姓名</label>
+        <input type="text" name="申请人姓名" required>
+      </div>
+
+      <div class="field">
+        <label>联系方式</label>
+        <input type="text" name="联系方式" required>
+      </div>
+
+      <div class="field">
+        <label>品牌/店铺名称</label>
+        <input type="text" name="品牌或店铺名称">
+      </div>
+
+      <div class="field">
+        <label>店铺链接</label>
+        <input type="text" name="店铺链接">
+      </div>
+
+      <div class="field">
         <label>1. 授权范围类型</label>
-        <select>
+        <select name="授权范围类型">
           <option>特定单张/几张作品</option>
           <option>现有某个特定系列</option>
           <option>现有全部作品</option>
@@ -154,12 +209,12 @@
 
       <div class="field">
         <label>具体名称/系列</label>
-        <input type="text">
+        <input type="text" name="具体名称或系列">
       </div>
 
       <div class="field">
         <label>2. 产品售卖形式</label>
-        <select>
+        <select name="产品售卖形式">
           <option>仅限实体成品</option>
           <option>包含材料包</option>
           <option>包含纯电子图纸</option>
@@ -169,83 +224,101 @@
 
       <div class="field">
         <label>3. 授权销售渠道</label>
-        <select>
+        <select name="授权销售渠道">
           <option>仅限当前线上店铺</option>
           <option>线上多平台</option>
           <option>线下活动/市集</option>
+          <option>线上线下均可</option>
         </select>
       </div>
 
       <div class="field">
         <label>具体店铺名</label>
-        <input type="text">
+        <input type="text" name="具体店铺名">
       </div>
 
       <div class="field options">
         <label>4. 授权期限类型</label>
+        <input type="hidden" name="授权期限类型" value="短期试水">
         <div class="btn-group">
-          <button class="active">短期试水</button>
-          <button>长期合作1年</button>
-          <button>长期但可提前终止</button>
+          <button type="button" class="active">短期试水</button>
+          <button type="button">长期合作1年</button>
+          <button type="button">长期但可提前终止</button>
         </div>
       </div>
 
       <div class="field">
         <label>起止日期/天数</label>
-        <input type="text">
+        <input type="text" name="起止日期或天数">
       </div>
 
       <div class="field options">
         <label>5. 结算收益模式</label>
+        <input type="hidden" name="结算收益模式" value="免费授权">
         <div class="btn-group">
-          <button class="active">免费授权</button>
-          <button>友情买断</button>
-          <button>销售分成</button>
+          <button type="button" class="active">免费授权</button>
+          <button type="button">友情买断</button>
+          <button type="button">销售分成</button>
         </div>
       </div>
 
       <div class="field">
         <label>具体金额/比例</label>
-        <input type="text">
+        <input type="text" name="具体金额或比例">
       </div>
 
       <div class="field options">
         <label>6. 署名宣传要求</label>
+        <input type="hidden" name="署名宣传要求" value="醒目位置署名">
         <div class="btn-group">
-          <button class="active">醒目位置署名</button>
-          <button>附赠引流卡片</button>
-          <button>无需强制署名</button>
+          <button type="button" class="active">醒目位置署名</button>
+          <button type="button">附赠引流卡片</button>
+          <button type="button">无需强制署名</button>
         </div>
       </div>
 
       <div class="field">
         <label>需露出名字</label>
-        <input type="text">
+        <input type="text" name="需露出名字">
       </div>
 
       <div class="field options full">
         <label>7. 打样确认流程</label>
+        <input type="hidden" name="打样确认流程" value="须发艺术家确认">
         <div class="btn-group">
-          <button class="active">须发艺术家确认</button>
-          <button>朋友全权把控</button>
+          <button type="button" class="active">须发艺术家确认</button>
+          <button type="button">朋友全权把控</button>
         </div>
+      </div>
+
+      <div class="field full">
+        <label>补充说明</label>
+        <textarea name="补充说明" placeholder="例如预计销量、合作想法、特殊要求等"></textarea>
       </div>
     </div>
 
-    <button class="submit-btn">提交意向</button>
-  </div>
+    <button class="submit-btn" type="submit">提交意向</button>
+
+    <p class="note">提交后，设计师会收到你的授权意向信息，并根据具体情况联系你。</p>
+  </form>
 
   <script>
     const groups = document.querySelectorAll(".btn-group");
 
     groups.forEach(group => {
       const buttons = group.querySelectorAll("button");
+      const hiddenInput = group.previousElementSibling;
 
       buttons.forEach(button => {
         button.addEventListener("click", e => {
           e.preventDefault();
+
           buttons.forEach(btn => btn.classList.remove("active"));
           button.classList.add("active");
+
+          if (hiddenInput && hiddenInput.type === "hidden") {
+            hiddenInput.value = button.textContent.trim();
+          }
         });
       });
     });
